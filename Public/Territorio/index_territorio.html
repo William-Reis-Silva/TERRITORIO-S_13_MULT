@@ -197,11 +197,27 @@
           activeSection.style.display = 'block';
         }
       }
+      // Menu suspenso: abre/fecha no toque e fecha sozinho ao escolher um mapa
       document.querySelectorAll('.dropdown').forEach(dropdown => {
-        dropdown.addEventListener('click', function (e) {
+        const submenu = dropdown.querySelector('.dropdown-menu');
+        const botao = dropdown.querySelector(':scope > .nav-link');
+        const fechar = () => {
+          submenu.classList.remove('show');
+          // no computador, esconde mesmo com o mouse ainda em cima, até ele sair
+          submenu.classList.add('fechado');
+        };
+        botao.addEventListener('click', e => {
           e.preventDefault();
-          const submenu = this.querySelector('.dropdown-menu');
+          e.stopPropagation();
+          submenu.classList.remove('fechado');
           submenu.classList.toggle('show');
+        });
+        submenu.addEventListener('click', e => {
+          if (e.target.closest('a')) fechar();
+        });
+        dropdown.addEventListener('mouseleave', () => submenu.classList.remove('fechado'));
+        document.addEventListener('click', e => {
+          if (!dropdown.contains(e.target)) submenu.classList.remove('show');
         });
       });
     </script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "arranjo-campo-v1.5.9";
+const CACHE_NAME = "arranjo-campo-v1.5.10";
 
 const FILES_TO_CACHE = [
   "./index.html",

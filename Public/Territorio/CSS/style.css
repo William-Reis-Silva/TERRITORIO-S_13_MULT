@@ -154,8 +154,15 @@ h2 {
   display: none;
 }
 
-.nav-item.dropdown:hover .dropdown-menu {
-  align-items: left;
+/* Abre por hover só onde existe mouse (no celular o toque "grudava" o hover
+   e o menu não fechava). No toque, quem abre/fecha é a classe .show. */
+@media (hover: hover) and (pointer: fine) {
+  .nav-item.dropdown:hover .dropdown-menu:not(.fechado) {
+    display: block;
+  }
+}
+
+.nav-item.dropdown .dropdown-menu.show {
   display: block;
 }
 
